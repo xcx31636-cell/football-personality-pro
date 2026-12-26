@@ -19,6 +19,41 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 
 .report-kicker{font:900 10px 'DM Sans';letter-spacing:2px;color:#e18d70;margin:28px 0 12px}.report-section{background:#fff;border:1px solid #e1ece1;border-radius:20px;padding:20px;margin-top:14px;text-align:left}.report-section h3{margin:0 0 13px;color:#3d7857;font-size:14px}.report-section p{font-size:12px;line-height:2;color:#60786a;margin:7px 0}.report-topline{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:10px;color:#84968b}.report-stamp{background:#e6f3e7;color:#43845e;padding:7px 10px;border-radius:30px;font-weight:900}.dimension{display:grid;grid-template-columns:78px 1fr 34px;gap:10px;align-items:center;margin:13px 0;font-size:11px;color:#61796b}.dimension-track{height:9px;background:#edf3ec;border-radius:20px;overflow:hidden}.dimension-track i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#f1b18f,#70bd8d)}.dimension b{text-align:right;color:#3f805a;font:900 12px 'DM Sans'}.insight-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left;margin-top:14px}.insight{padding:16px;border-radius:17px;background:#f5faf3;border:1px solid #e1ece1}.insight small{font:900 9px 'DM Sans';letter-spacing:1.5px;color:#e18d70}.insight h4{font-size:13px;margin:8px 0;color:#3e7155}.insight p{font-size:11px;line-height:1.8;color:#6b8073;margin:0}.mini-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.mini-tags span{padding:7px 10px;background:#e9f4e9;border-radius:30px;color:#4c805f;font-size:10px;font-weight:700}.answer-dots{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:12px}.answer-dots i{height:9px;border-radius:8px;background:#9acba5}.answer-dots i:nth-child(3n){background:#f2b596}.answer-dots i:nth-child(3n + 2){background:#a8d8df}
 @media(max-width:520px){.insight-grid{grid-template-columns:1fr}.report-section{padding:16px}.dimension{grid-template-columns:68px 1fr 30px}}
+
+/* Cover refresh: brighter, bolder football editorial artwork */
+.cover-art{height:500px;isolation:isolate}
+.cover-glow{position:absolute;width:390px;height:390px;border-radius:50%;background:radial-gradient(circle,#fff3c9 0,#dff4e8 55%,transparent 72%);z-index:-1}
+.poster{width:min(420px,92%);height:440px;border:4px solid #fff;border-radius:30px;background:linear-gradient(145deg,#bcebd5 0%,#d5f0f4 48%,#fff0c9 100%);box-shadow:0 28px 70px #477b5c28;transform:rotate(2deg)}
+.poster:before{width:390px;height:390px;top:72px;border:2px solid #ffffffa8;box-shadow:0 0 0 18px #ffffff35,0 0 0 42px #ffffff20}
+.poster-top{top:20px;left:22px;right:22px;color:#286447;font-size:9px}
+.poster-number{background:#fff;padding:8px 11px;color:#e47d58}
+.poster-copy{position:absolute;z-index:3;top:68px;left:27px;color:#245b42}
+.poster-kicker{display:inline-block;padding:6px 9px;border-radius:5px;background:#fff9d9;color:#d56e4d;font:900 8px 'DM Sans';letter-spacing:1px}
+.poster-copy strong{display:block;font-size:48px;line-height:1.03;letter-spacing:-3px;margin:13px 0 8px;text-shadow:2px 3px 0 #ffffff80}
+.poster-copy strong i{font-style:normal;color:#e97854}
+.poster-copy small{font:900 8px 'DM Sans';letter-spacing:2px;color:#487e62}
+.sun{width:190px;height:190px;right:22px;top:110px;background:linear-gradient(145deg,#ffdb83,#ffad7e);box-shadow:0 0 0 14px #fff5d45c}
+.stadium-lines{position:absolute;z-index:1;left:22px;right:22px;bottom:55px;height:165px;border:2px solid #ffffff9c;border-bottom:0;border-radius:50% 50% 0 0;transform:perspective(180px) rotateX(8deg)}
+.stadium-lines:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px solid #ffffff8a}
+.stadium-lines:after{content:"";position:absolute;width:85px;height:85px;border:2px solid #ffffff8a;border-radius:50%;left:calc(50% - 42px);top:45px}
+.field{height:185px;bottom:-35px;background:linear-gradient(165deg,#8ed9a5,#53b77e);border-radius:50% 50% 0 0/28% 28% 0 0}
+.field:before{top:26px;height:130px;border:2px solid #f3fff0c9}
+.field:after{top:26px;height:140px;border-left:2px solid #f3fff0c9}
+.player-illustration{bottom:78px;transform:translateX(-50%) scale(1.05);filter:drop-shadow(0 10px 8px #285a3d35)}
+.player-head{background:#b97755;box-shadow:inset 0 8px #203d32}
+.player-body{background:linear-gradient(90deg,#fffdf3 0 38%,#f07f61 38% 62%,#fffdf3 62%);border:4px solid #fff;box-shadow:inset 0 -13px #d8e9d9}
+.player-body:before{background:#fff0c9}
+.arm{background:#b97755}.leg{background:#fffdf3;border:3px solid #dcebdc}
+.ball-art{right:29px;bottom:74px;width:64px;height:64px;font-size:32px;background:#fff;border:3px solid #286044;box-shadow:0 9px 0 #28604422,0 12px 22px #244b3730}
+.poster-bottom{position:absolute;z-index:5;left:23px;right:23px;bottom:17px;display:flex;justify-content:space-between;color:#fff;font:900 8px 'DM Sans';letter-spacing:1px;text-shadow:0 1px 4px #28604455}
+.sticker{border:2px solid #fff;background:#fffdf2;box-shadow:0 12px 28px #477b5c25;font-size:10px}
+.sticker b{font-size:12px;letter-spacing:.4px;color:#e47755}
+.sticker.one{top:87px;left:-9px;transform:rotate(-8deg)}
+.sticker.two{right:-8px;bottom:48px;transform:rotate(7deg)}
+.sparkle{position:absolute;z-index:4;color:#efa65e;text-shadow:0 3px 0 #fff;font-size:38px}
+.sparkle-a{right:2px;top:70px}.sparkle-b{left:8px;bottom:92px;font-size:29px}
+@media(max-width:720px){.cover-art{height:365px;margin-bottom:15px}.poster{height:335px;width:290px;border-radius:25px}.poster:before{width:270px;height:270px;top:55px}.poster-top{top:15px;left:15px;right:15px;font-size:7px}.poster-copy{top:55px;left:18px}.poster-copy strong{font-size:37px;margin:10px 0 6px}.poster-kicker{font-size:6px}.poster-copy small{font-size:6px}.sun{width:125px;height:125px;top:90px;right:15px}.stadium-lines{left:15px;right:15px;bottom:45px;height:120px}.field{height:145px;bottom:-30px}.player-illustration{transform:translateX(-50%) scale(.77);bottom:61px}.ball-art{width:47px;height:47px;right:19px;bottom:52px;font-size:24px}.poster-bottom{left:15px;right:15px;bottom:12px;font-size:6px}.sticker.one{top:35px;left:-2px}.sticker.two{bottom:20px;right:-3px}.sparkle-a{right:0;top:35px;font-size:27px}.sparkle-b{left:0;bottom:68px;font-size:22px}.cover-glow{width:300px;height:300px}}
+
 </style>
 </head>
 <body>
@@ -28,7 +63,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <div class="hero-copy"><div class="eyebrow">FIND YOUR FOOTBALL DNA</div><h1>你是哪种<br><em>球场人格？</em></h1><p class="lead">如果人生是一场比赛，你会是掌控节奏的中场大脑、敢于创造奇迹的自由灵魂，还是永远冲在最前面的胜负心选手？用 10 道有趣的情境题，解锁你的专属球星人格说明书。</p>
 <div class="facts"><div class="fact"><strong>10</strong><span>道情境题</span></div><div class="fact"><strong>6</strong><span>种球星人格</span></div><div class="fact"><strong>2 MIN</strong><span>轻松完成</span></div></div>
 <div class="actions"><button class="btn" id="startBtn" type="button">开始测测我的球场人格　→</button><span class="hint">没有标准答案，凭直觉选就好</span></div></div>
-<div class="cover-art" aria-label="足球运动员插画"><div class="poster"><div class="poster-top"><span>THE BEAUTIFUL GAME</span><span class="poster-number">NO. 001</span></div><div class="sun"></div><div class="field"></div><div class="player-illustration"><div class="player-head"></div><div class="arm"></div><div class="arm right"></div><div class="player-body"></div><div class="leg"></div><div class="leg right"></div></div><div class="ball-art">⚽</div></div><div class="sticker one"><b>90'</b>属于你的高光时刻</div><div class="sticker two"><b>PLAY</b>成为自己的主角</div></div>
+<div class="cover-art" aria-label="足球主题封面插画"><div class="cover-glow"></div><div class="poster"><div class="poster-top"><span>THE BEAUTIFUL GAME</span><span class="poster-number">VOL. 01 / 2026</span></div><div class="poster-copy"><span class="poster-kicker">WHO ARE YOU ON THE PITCH?</span><strong>主角<br><i>由你定义</i></strong><small>FIND YOUR FOOTBALL DNA</small></div><div class="sun"></div><div class="stadium-lines"></div><div class="field"></div><div class="player-illustration"><div class="player-head"></div><div class="arm"></div><div class="arm right"></div><div class="player-body"></div><div class="leg"></div><div class="leg right"></div></div><div class="ball-art">⚽</div><div class="poster-bottom"><b>10 QUESTIONS</b><span>ONE UNIQUE PLAYER TYPE</span></div></div><div class="sticker one"><b>YOUR MOMENT</b>把天赋踢成风格</div><div class="sticker two"><b>6 PLAYER TYPES</b>找到你的隐藏属性</div><div class="sparkle sparkle-a">✦</div><div class="sparkle sparkle-b">✧</div></div>
 </section>
 <div class="marquee"><span><b>01</b>　PLAYER DNA</span><span>NO RIGHT OR WRONG</span><span><b>02</b>　YOUR OWN STYLE</span><span>JUST FOR FUN ✦</span></div>
 <section class="quiz" id="quiz"><div class="quiz-head"><span>球员人格测试　/　PLAYER DNA TEST</span><strong id="stepNum">01 / 10</strong></div><div class="progress"><i id="progressBar"></i></div><div class="q-kicker" id="qKicker">MATCH SITUATION 01</div><h2 class="q-title" id="qTitle"></h2><div class="q-sub" id="qSub">凭第一直觉选择，这就是你的比赛方式。</div><div class="answers" id="answers"></div><div class="quiz-nav"><button class="btn light" id="prevBtn">← 上一题</button></div></section>
