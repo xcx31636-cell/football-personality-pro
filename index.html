@@ -107,7 +107,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <section class="hero" id="home">
 <div class="hero-copy"><div class="eyebrow">FIND YOUR FOOTBALL DNA</div><h1>你是哪种<br><em>球场人格？</em></h1><p class="lead">如果人生是一场比赛，你会是掌控节奏的中场大脑、敢于创造奇迹的自由灵魂，还是永远冲在最前面的胜负心选手？用 10 道有趣的情境题，解锁你的专属球星人格说明书。</p>
 <div class="facts"><div class="fact"><strong>10</strong><span>道情境题</span></div><div class="fact"><strong>6</strong><span>种球星人格</span></div><div class="fact"><strong>2 MIN</strong><span>轻松完成</span></div></div>
-<div class="actions" style="position:relative;z-index:30"><button class="btn" id="startBtn" type="button" onclick="startQuiz();return false;" style="position:relative;z-index:31;pointer-events:auto;touch-action:manipulation">开始测测我的球场人格　→</button><span class="hint">没有标准答案，凭直觉选就好</span></div></div>
+<div class="actions" style="position:relative;z-index:9999;isolation:isolate"><button class="btn" id="startBtn" type="button" onclick="return launchQuizFromButton(this)" ontouchend="return launchQuizFromButton(this)" onpointerup="return launchQuizFromButton(this)" style="position:relative;z-index:10000;pointer-events:auto;touch-action:manipulation">开始测测我的球场人格　→</button><span class="hint">没有标准答案，凭直觉选就好</span><span id="startError" style="display:block;color:#b94b35;font-size:12px;margin-top:8px"></span></div></div>
 <div class="cover-art" aria-label="足球主题封面插画"><div class="cover-glow"></div><div class="poster"><div class="poster-top"><span>THE BEAUTIFUL GAME</span><span class="poster-number">VOL. 01 / 2026</span></div><div class="poster-copy"><span class="poster-kicker">WHO ARE YOU ON THE PITCH?</span><strong>主角<br><i>由你定义</i></strong><small>FIND YOUR FOOTBALL DNA</small></div><div class="sun"></div><div class="stadium-lines"></div><div class="field"></div><div class="ball-art">⚽</div><div class="poster-bottom"><b>10 QUESTIONS</b><span>ONE UNIQUE PLAYER TYPE</span></div></div><div class="sticker one"><b>YOUR MOMENT</b>把天赋踢成风格</div><div class="sticker two"><b>6 PLAYER TYPES</b>找到你的隐藏属性</div><div class="sparkle sparkle-a">✦</div><div class="sparkle sparkle-b">✧</div></div>
 </section>
 <div class="marquee"><span><b>01</b>　PLAYER DNA</span><span>NO RIGHT OR WRONG</span><span><b>02</b>　YOUR OWN STYLE</span><span>JUST FOR FUN ✦</span></div>
@@ -159,9 +159,10 @@ function renderResult(){
  $("home").classList.add("hide");$("quiz").style.display="none";$("result").style.display="block";window.scrollTo({top:0,behavior:"smooth"})
 }
 function startQuiz(){index=0;answers=Array(10).fill(null);$("home").classList.add("hide");$("result").style.display="none";$("quiz").style.display="block";showQuestion();window.scrollTo({top:0,behavior:"smooth"})}
-$("startBtn").addEventListener("click",startQuiz);
+function launchQuizFromButton(button){if(button.dataset.launched==="1")return false;button.dataset.launched="1";try{if(typeof startQuiz!=="function")throw new Error("测试脚本没有成功加载");startQuiz();return false}catch(error){button.dataset.launched="";var box=document.getElementById("startError");if(box)box.textContent="启动失败："+(error&&error.message?error.message:"请刷新后重试");return false}}
+// 启动按钮由原生触屏/点击事件直接处理，避免内置浏览器事件委托失效。
 // 兼容 iOS / 微信内置浏览器：使用捕获阶段兜底处理封面按钮点击
- document.addEventListener("click",function(event){const button=event.target.closest("#startBtn");if(button){event.preventDefault();event.stopPropagation();startQuiz();}},true);
+
 $("prevBtn").addEventListener("click",()=>{if(index>0){index--;showQuestion()}});
 
 $("againBtn").addEventListener("click",startQuiz);
